@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | My Shop</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fas fa-shopping-bag"></i></div>
+        <div class="brand-text">My<span>Shop</span></div>
+      </a>
+
+      <div class="nav-search">
+        <form id="nav-search-form" class="search-form">
+          <input type="text" id="nav-search-input" class="search-input" placeholder="Search catalog...">
+          <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Catalog</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-icon-btn" title="View Cart">
+          <i class="fas fa-shopping-cart" style="font-size: 1.1rem;"></i>
+          <span id="cart-count-badge" class="cart-badge" style="display: none;">0</span>
+        </a>
+        <div id="nav-auth-container"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PRODUCT DETAILS CONTENT -->
+  <main class="container">
+    <div style="margin-top: 1.5rem;">
+      <a href="products.html" style="color: var(--text-secondary); font-weight: 600; font-size: 0.9rem;">
+        &larr; Back to Products
+      </a>
+    </div>
+
+    <div id="product-details-container">
+      <div style="text-align: center; padding: 5rem 0;">
+        <i class="fas fa-spinner fa-spin fa-2x" style="color: var(--primary);"></i>
+        <p style="margin-top: 1rem; color: var(--text-secondary);">Loading product details...</p>
+      </div>
+    </div>
+
+    <!-- RELATED PRODUCTS SECTION -->
+    <section class="section" style="border-top: 1px solid var(--border); margin-top: 2rem;">
+      <div class="section-header">
+        <h2 class="section-title">Related Products</h2>
+      </div>
+      <div id="related-products-grid" class="products-grid">
+        <!-- Rendered via JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        &copy; 2026 AuraStore Inc. All rights reserved. Built with Django REST Framework & Vanilla JS.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    let currentProduct = null;
+    let selectedQuantity = 1;
+
+    async function loadProductDetail() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id');
+
+      if (!productId) {
+        window.location.href = 'products.html';
+        return;
+      }
+
+      currentProduct = await fetchProductDetails(productId);
+      const container = document.getElementById('product-details-container');
+
+      if (!currentProduct) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 4rem 1rem;">
+            <h2>Product Not Found</h2>
+            <p>The requested item could not be found or has been removed.</p>
+            <a href="products.html" class="btn btn-primary" style="margin-top: 1rem;">Back to Catalog</a>
+          </div>
+        `;
+        return;
+      }
+
+      document.title = `${currentProduct.name} | AuraStore`;
+
+      const stockBadge = currentProduct.stock > 0
+        ? `<span class="badge badge-success"><i class="fas fa-check-circle"></i> In Stock (${currentProduct.stock} units available)</span>`
+        : `<span class="badge badge-warning"><i class="fas fa-times-circle"></i> Out of Stock</span>`;
+
+      container.innerHTML = `
+        <div class="details-grid">
+          <div class="details-image-box">
+            <img src="${currentProduct.image_url_display}" alt="${currentProduct.name}" id="main-product-img">
+          </div>
+          <div class="details-info">
+            <span class="product-category" style="font-size: 0.88rem;">${currentProduct.category_name}</span>
+            <h1 class="details-title">${currentProduct.name}</h1>
+            <div class="details-meta">
+              ${stockBadge}
+            </div>
+            <div class="details-price">₹${parseFloat(currentProduct.price).toFixed(2)}</div>
+            <p class="details-desc">${currentProduct.description}</p>
+            
+            ${currentProduct.stock > 0 ? `
+              <div style="margin-bottom: 2rem;">
+                <label class="form-label">Quantity</label>
+                <div class="qty-picker">
+                  <button class="qty-btn" id="qty-minus"><i class="fas fa-minus"></i></button>
+                  <input type="number" id="qty-val" class="qty-input" value="1" min="1" max="${currentProduct.stock}" readonly>
+                  <button class="qty-btn" id="qty-plus"><i class="fas fa-plus"></i></button>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button id="add-to-cart-detail-btn" class="btn btn-primary" style="flex: 1; min-width: 200px;">
+                  <i class="fas fa-shopping-cart"></i> Add To Cart
+                </button>
+                <button id="buy-now-btn" class="btn btn-outline" style="color: var(--text-primary); border-color: var(--primary); flex: 1; min-width: 160px;">
+                  Buy Now
+                </button>
+              </div>
+            ` : `
+              <div class="badge badge-warning" style="font-size: 1rem; padding: 0.8rem 1.2rem;">
+                Currently unavailable in stock.
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      // Event bindings for quantity stepper
+      if (currentProduct.stock > 0) {
+        const qtyInput = document.getElementById('qty-val');
+        document.getElementById('qty-minus').addEventListener('click', () => {
+          if (selectedQuantity > 1) {
+            selectedQuantity--;
+            qtyInput.value = selectedQuantity;
+          }
+        });
+        document.getElementById('qty-plus').addEventListener('click', () => {
+          if (selectedQuantity < currentProduct.stock) {
+            selectedQuantity++;
+            qtyInput.value = selectedQuantity;
+          } else {
+            showToast(`Maximum available stock reached (${currentProduct.stock}).`, 'info');
+          }
+        });
+
+        document.getElementById('add-to-cart-detail-btn').addEventListener('click', async () => {
+          await addToCart(currentProduct.id, selectedQuantity);
+        });
+
+        document.getElementById('buy-now-btn').addEventListener('click', async () => {
+          await addToCart(currentProduct.id, selectedQuantity);
+          window.location.href = 'checkout.html';
+        });
+      }
+
+      // Load related products
+      if (currentProduct.category) {
+        const related = await fetchProducts({ category: currentProduct.category });
+        const relatedGrid = document.getElementById('related-products-grid');
+        const filtered = related.filter(p => p.id !== currentProduct.id).slice(0, 4);
+        if (relatedGrid && filtered.length > 0) {
+          relatedGrid.innerHTML = filtered.map(renderProductCard).join('');
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadProductDetail);
+  </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop | Premium Modern E-Commerce</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fas fa-shopping-bag"></i></div>
+        <div class="brand-text">My<span>Shop</span></div>
+      </a>
+
+      <div class="nav-search">
+        <form id="nav-search-form" class="search-form">
+          <input type="text" id="nav-search-input" class="search-input" placeholder="Search products, brands, categories...">
+          <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="products.html" class="nav-link">Catalog</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-icon-btn" title="View Cart">
+          <i class="fas fa-shopping-cart" style="font-size: 1.1rem;"></i>
+          <span id="cart-count-badge" class="cart-badge" style="display: none;">0</span>
+        </a>
+
+        <div id="nav-auth-container">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag">
+          <i class="fas fa-bolt"></i> Summer Collection 2026
+        </div>
+        <h1 class="hero-title">Elevate Your <span>Lifestyle</span> With Curated Essentials</h1>
+        <p class="hero-sub">Discover premium electronics, modern fashion, and high-end home decor. Crafted for individuals who value design and quality.</p>
+        <div class="hero-actions">
+          <a href="products.html" class="btn btn-primary">
+            Explore Catalog <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="products.html?category=electronics" class="btn btn-outline">
+            Shop Tech
+          </a>
+        </div>
+      </div>
+      <div class="hero-image-wrapper">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000&auto=format&fit=crop&q=80" alt="Hero Showcase" class="hero-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CATEGORIES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Shop By Category</h2>
+          <p class="section-subtitle">Browse through our meticulously curated collections</p>
+        </div>
+        <a href="products.html" style="font-weight: 700; color: var(--primary);">View All Categories &rarr;</a>
+      </div>
+
+      <div id="featured-categories-grid" class="categories-grid">
+        <!-- Rendered via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TRENDING PRODUCTS -->
+  <section class="section" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Trending Products</h2>
+          <p class="section-subtitle">Hand-picked top sellers loved by thousands of satisfied customers</p>
+        </div>
+        <a href="products.html" class="btn btn-outline" style="color: var(--text-primary); border-color: var(--border);">
+          View Catalog
+        </a>
+      </div>
+
+      <div id="trending-products-grid" class="products-grid">
+        <!-- Rendered via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">My Shop</div>
+          <p style="font-size: 0.9rem; line-height: 1.6;">Your ultimate destination for premium quality products, seamless shopping experience, and fast global delivery.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Product Catalog</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="profile.html">My Account</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?category=electronics">Electronics</a></li>
+            <li><a href="products.html?category=fashion-apparel">Fashion & Apparel</a></li>
+            <li><a href="products.html?category=home-living">Home & Living</a></li>
+            <li><a href="products.html?category=books-media">Books & Media</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Contact & Support</h4>
+          <p style="font-size: 0.88rem; margin-bottom: 0.5rem;"><i class="fas fa-envelope"></i> support@aurastore.com</p>
+          <p style="font-size: 0.88rem; margin-bottom: 0.5rem;"><i class="fas fa-phone"></i> +91 7090429164</p>
+          <p style="font-size: 0.88rem;"><i class="fas fa-shield-alt"></i> 100% Secure Checkout</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 MyShop Inc. All rights reserved. Built with Django REST Framework & Vanilla JS.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Load Categories
+      const categories = await fetchCategories();
+      const catContainer = document.getElementById('featured-categories-grid');
+      if (catContainer && categories.length > 0) {
+        catContainer.innerHTML = categories.map(c => `
+          <div class="category-card" onclick="window.location.href='products.html?category=${c.slug}'">
+            <img src="${c.image_url || 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800&auto=format&fit=crop&q=80'}" alt="${c.name}">
+            <div class="category-card-content">
+              <h3 class="category-title">${c.name}</h3>
+              <span class="category-count">${c.product_count || 0} Items</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Load Featured / Trending Products
+      const products = await fetchProducts({ ordering: 'newest' });
+      const prodContainer = document.getElementById('trending-products-grid');
+      if (prodContainer && products.length > 0) {
+        prodContainer.innerHTML = products.slice(0, 8).map(renderProductCard).join('');
+      }
+    });
+  </script>
+</body>
+</html>
